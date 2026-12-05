@@ -1,4 +1,5 @@
 name = "blog"
+# Cloudflare Workers Builds deploy command: bash scripts/deploy.sh
 compatibility_date = "2026-11-14"
 workers_dev = false
 preview_urls = false

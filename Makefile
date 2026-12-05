@@ -53,7 +53,7 @@ build: ## Build the production site using the Cloudflare build script
 	bash scripts/build.sh
 
 deploy: build ## Build and deploy the site to Cloudflare Workers
-	$(WRANGLER) deploy --config wrangler.toml
+	bash scripts/deploy.sh
 
 migrate: ## Hugo sites do not own database migrations
 	@echo "No database migrations are defined for $(APP)."
