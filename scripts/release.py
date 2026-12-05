@@ -148,6 +148,20 @@ def write_version(source: VersionSource, version: str) -> None:
     source.path.write_text(text, encoding="utf-8")
 
 
+def write_health_worker_version(version: str) -> None:
+    path = ROOT / "wrangler.toml"
+    text = path.read_text(encoding="utf-8")
+    updated, count = re.subn(
+        r'(?m)^APP_VERSION = "[^"]+"$',
+        f'APP_VERSION = "{version}"',
+        text,
+        count=1,
+    )
+    if count != 1:
+        raise RuntimeError("wrangler.toml must define APP_VERSION for the health endpoint")
+    path.write_text(updated, encoding="utf-8")
+
+
 def tagged_releases() -> list[tuple[str, str, int, tuple[int, int, int]]]:
     releases: list[tuple[str, str, int, tuple[int, int, int]]] = []
     for tag in git("tag", "--list").splitlines():
@@ -342,6 +356,7 @@ def prepare_release(bump: str) -> None:
     new_changelog = prepend_release(changelog, version, grouped_bullets(all_subjects))
     if current_text != version:
         write_version(source, version)
+    write_health_worker_version(version)
     CHANGELOG.write_text(new_changelog, encoding="utf-8")
     print(f"Prepared {version}; review the version file and CHANGELOG.md, then commit and tag the release.")
 

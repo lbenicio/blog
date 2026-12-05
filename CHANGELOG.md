@@ -6,6 +6,11 @@ Full changelog: <https://github.com/lbenicio/blog/commits/main>
 
 ## [Unreleased]
 
+### Added
+
+- Expose lightweight `/health`, `/health/ping`, and `/health/version` endpoints.
+- Keep the version endpoint synchronized when preparing semantic releases.
+
 ### Changed
 
 - Use theme `v0.7.1`, including the production Google Ads tag integration.
