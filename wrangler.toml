@@ -8,7 +8,7 @@ routes = [{ pattern = "blog.lbenicio.dev", custom_domain = true }]
 
 [vars]
 APP_NAME = "blog"
-APP_VERSION = "2.1.11"
+APP_VERSION = "2.2.0"
 
 [assets]
 directory = "./public"

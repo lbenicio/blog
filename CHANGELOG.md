@@ -6,6 +6,9 @@ Full changelog: <https://github.com/lbenicio/blog/commits/main>
 
 ## [Unreleased]
 
+
+## [2.2.0] - 2026-12-06
+
 ### Added
 
 - Expose lightweight `/health`, `/health/ping`, and `/health/version` endpoints.

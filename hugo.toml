@@ -1,7 +1,7 @@
 title = "Leonardo Benicio"
 theme = "github.com/lbenicio/theme"
 baseURL = "https://blog.lbenicio.dev/"
-version = "2.1.11"
+version = "2.2.0"
 locale = "en-us"
 resourceDir = "resources"
 
